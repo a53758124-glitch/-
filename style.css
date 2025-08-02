@@ -1,0 +1,187 @@
+/* === Общие стили для тела страницы === */
+body {
+    background: linear-gradient(135deg, #7f8ff4 0%, #ff87ca 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 0;
+    color: #2a2a2a;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* === Интро с анимацией === */
+.intro {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    background: #dcd3ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: introFadeOut 4s ease forwards;
+}
+
+.logo-intro {
+    width: 180px;
+    animation: logoRotateScale 4s ease forwards;
+}
+
+@keyframes logoRotateScale {
+    0% { opacity: 1; transform: scale(1) rotate(0deg); }
+    50% { opacity: 1; transform: scale(0.5) rotate(-90deg); }
+    100% { opacity: 0; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes introFadeOut {
+    0%, 80% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+/* === Основные блоки с контентом === */
+.main-content, .text1, .text2, .text3 {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #b3c1fd;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.main-content:hover, .text1:hover, .text2:hover, .text3:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.main-content h1 {
+    color: #6a00a8;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.text1, .text2, .text3 {
+    font-size: 1.15rem;
+    color: #4a0077;
+    font-style: normal;
+    line-height: 1.5;
+}
+
+/* === Изображения с эффектами и центрированием === */
+.img, .img2 {
+    display: flex;
+    justify-content: center;
+    margin: 50px auto;
+}
+
+.img img, .img2 img {
+    max-width: 90%;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+}
+
+.img img:hover, .img2 img:hover {
+    transform: scale(1.07);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* === Лента текста с плавной прокруткой === */
+.lenta-text {
+    background: #ffffff;
+    border-top: 3px solid #a967ff;
+    border-bottom: 3px solid #a967ff;
+    overflow: hidden;
+    padding: 12px 0;
+}
+
+.lenta-text div {
+    display: inline-block;
+    white-space: nowrap;
+    animation: textScroll 10s linear infinite;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #7a2bc0;
+    letter-spacing: 0.05em;
+}
+
+@keyframes textScroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* === Адаптивность для планшетов и телефонов === */
+@media (max-width: 768px) {
+    .main-content, .text1, .text2, .text3 {
+        margin: 20px 15px;
+        padding: 20px 15px;
+    }
+
+    .main-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .img img, .img2 img {
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    .lenta-text div {
+        font-size: 1.1rem;
+    }
+}
+
+/* === Мелкие улучшения === */
+p {
+    margin: 1em 0;
+}
+
+
+.lenta-text div {
+    display: inline-block;
+    white-space: nowrap;
+    animation: textScroll 10s linear infinite;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #7a2bc0;
+    letter-spacing: 0.05em;
+}
+
+@keyframes textScroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+.accordion-button {
+  background-color: #4e00cc;
+  color: white;
+  cursor: pointer;
+  padding: 15px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 18px;
+  transition: background-color 0.3s ease;
+  margin-top: 5px;
+  border-radius: 5px;
+}
+
+.accordion-button:hover {
+  background-color: #4700a3;
+}
+
+.accordion-button.active {
+  background-color: #8d5efc;
+}
+
+.accordion-content {
+  padding: 0 15px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background-color: #f1f1f1;
+  border-radius: 0 0 5px 5px;
+}
